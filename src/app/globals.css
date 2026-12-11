@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+/* Enable class/attribute dark mode: `dark:` utilities key off <html data-theme="dark">. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------------------------------------------------------------------------
+   Iris & Graphite — design tokens
+   Semantic tokens flip between light and dark via the `data-theme` attribute on
+   <html> (set by the no-flash script + ThemeProvider). Components use classes
+   like `bg-surface text-fg border-border` without `dark:` variants.
+--------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  --canvas: #fafaf9;
+  --surface: #ffffff;
+  --surface-2: #f4f4f3;
+  --surface-hover: #f2f1f0;
+  --border: #e7e5e4;
+  --border-strong: #d6d3d1;
+  --fg: #1c1917;
+  --muted: #6f6b67;
+  --subtle: #a29d98;
+
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-accent: #6366f1;
+  --primary-soft: #eef2ff;
+  --on-primary: #ffffff;
+  --ring: rgba(99, 102, 241, 0.4);
+
+  --accent: #d97706;
+  --accent-soft: #fef3c7;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --success: #059669;
+  --success-soft: #ecfdf5;
+
+  --elevation-card: 0 1px 2px rgba(28, 25, 23, 0.04), 0 1px 3px rgba(28, 25, 23, 0.06);
+  --elevation-raise: 0 2px 4px rgba(28, 25, 23, 0.06), 0 4px 12px rgba(28, 25, 23, 0.08);
+  --elevation-pop: 0 12px 32px -12px rgba(28, 25, 23, 0.28), 0 4px 12px rgba(28, 25, 23, 0.08);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #0b0b0e;
+    --surface: #16161a;
+    --surface-2: #121216;
+    --surface-hover: #1e1e24;
+    --border: #262630;
+    --border-strong: #34343f;
+    --fg: #ececee;
+    --muted: #9a9aa4;
+    --subtle: #6a6a74;
+
+    --primary: #6366f1;
+    --primary-hover: #7c7cf9;
+    --primary-accent: #818cf8;
+    --primary-soft: rgba(99, 102, 241, 0.16);
+    --on-primary: #ffffff;
+    --ring: rgba(129, 140, 248, 0.45);
+
+    --accent: #f59e0b;
+    --accent-soft: rgba(245, 158, 11, 0.16);
+    --danger: #f2637e;
+    --danger-soft: rgba(220, 38, 38, 0.16);
+    --success: #34d399;
+    --success-soft: rgba(5, 150, 105, 0.16);
+
+    --elevation-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --elevation-raise: 0 2px 8px rgba(0, 0, 0, 0.5);
+    --elevation-pop: 0 20px 50px -12px rgba(0, 0, 0, 0.7), 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-accent: var(--primary-accent);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+
+  --shadow-card: var(--elevation-card);
+  --shadow-raise: var(--elevation-raise);
+  --shadow-pop: var(--elevation-pop);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+--------------------------------------------------------------------------- */
+body {
+  background: var(--canvas);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary-accent) 28%, transparent);
+}
+
+/* Consistent, accessible focus ring for keyboard users. */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--ring);
+  border-radius: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Thin, unobtrusive scrollbars for the board and scroll areas. */
+.scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.scroll-area::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+.scroll-area::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.scroll-area::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+  background-clip: content-box;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.animate-pop-in {
+  animation: pop-in 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate-fade-in {
+  animation: fade-in 0.15s ease-out;
+}
